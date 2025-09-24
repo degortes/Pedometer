@@ -1,3 +1,9 @@
 export interface arestepPlugin {
-  echo(options: { value: string }): Promise<{ value: string }>;
+    start(): Promise<void>;
+    stop(): Promise<void>;
+    getTotal(): Promise<{ steps: number }>;
+    addListener(
+        eventName: 'stepUpdate',
+        listenerFunc: (data: { steps: number }) => void,
+    ): Promise<{ remove: () => void }>;
 }
